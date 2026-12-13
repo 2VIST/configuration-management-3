@@ -6,7 +6,7 @@ from pathlib import Path
 
 import yaml
 
-from src.isa import CODES, FIELDS, WIDTHS
+from src.isa import CODES, FIELDS, WIDTHS, encode
 
 
 def parse(row):
@@ -45,18 +45,17 @@ def translate(path):
     return commands
 
 
-def show_fields(command):
-    """Напечатать промежуточную запись по образцу спецификации."""
-    fields = ", ".join(f"{key}={value}" for key, value in command.items())
-    print(f"({fields})")
-
-
 def assemble(source, output, test=False):
-    """Показать поля команд до формирования двоичного файла."""
+    """Сформировать машинный код и при необходимости показать байты."""
+    if source.resolve() == output.resolve():
+        raise ValueError("Входной и выходной файлы должны различаться")
     commands = translate(source)
+    blocks = [encode(command) for command in commands]
+    output.write_bytes(b"".join(blocks))
     if test:
-        for command in commands:
-            show_fields(command)
+        for block in blocks:
+            print(", ".join(f"0x{byte:02X}" for byte in block))
+    print("Число команд:", len(commands))
 
 
 def main():

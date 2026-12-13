@@ -14,3 +14,13 @@ WIDTHS = {
 FIELDS = "BCD"
 OP_BITS = 6
 SIZE = 6
+
+
+def encode(command):
+    """Упаковать проверенную запись в шесть байт, младший байт первым."""
+    word = command["A"]
+    shift = OP_BITS
+    for field, width in zip(FIELDS, WIDTHS[command["A"]]):
+        word |= command[field] << shift
+        shift += width
+    return word.to_bytes(SIZE, "little")
