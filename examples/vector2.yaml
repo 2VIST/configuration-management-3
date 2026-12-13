@@ -1,0 +1,91 @@
+# M[100..106] = [0, 0, 15, 12, 0, 1, 42]
+- {op: LOAD, B: 0, C: 100}
+- {op: LOAD, B: 1, C: 0}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 101}
+- {op: LOAD, B: 1, C: 0}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 102}
+- {op: LOAD, B: 1, C: 15}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 103}
+- {op: LOAD, B: 1, C: 12}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 104}
+- {op: LOAD, B: 1, C: 0}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 105}
+- {op: LOAD, B: 1, C: 1}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 106}
+- {op: LOAD, B: 1, C: 42}
+- {op: WRITE, B: 1, C: 0}
+
+# M[200..206] = [0, 9, 15, 12, 33, 1, 42]
+- {op: LOAD, B: 0, C: 200}
+- {op: LOAD, B: 1, C: 0}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 201}
+- {op: LOAD, B: 1, C: 9}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 202}
+- {op: LOAD, B: 1, C: 15}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 203}
+- {op: LOAD, B: 1, C: 12}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 204}
+- {op: LOAD, B: 1, C: 33}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 205}
+- {op: LOAD, B: 1, C: 1}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 206}
+- {op: LOAD, B: 1, C: 42}
+- {op: WRITE, B: 1, C: 0}
+
+# R2 и R3 хранят адреса начала исходных векторов
+- {op: LOAD, B: 2, C: 100}
+- {op: LOAD, B: 3, C: 200}
+
+# Элемент 0. Результат в M[300]
+- {op: READ, B: 0, C: 2, D: 4}
+- {op: READ, B: 0, C: 3, D: 5}
+- {op: LOAD, B: 6, C: 300}
+- {op: MAX, B: 5, C: 6, D: 4}
+
+# Элемент 1. Результат в M[301]
+- {op: READ, B: 1, C: 2, D: 4}
+- {op: READ, B: 1, C: 3, D: 5}
+- {op: LOAD, B: 6, C: 301}
+- {op: MAX, B: 5, C: 6, D: 4}
+
+# Элемент 2. Результат в M[302]
+- {op: READ, B: 2, C: 2, D: 4}
+- {op: READ, B: 2, C: 3, D: 5}
+- {op: LOAD, B: 6, C: 302}
+- {op: MAX, B: 5, C: 6, D: 4}
+
+# Элемент 3. Результат в M[303]
+- {op: READ, B: 3, C: 2, D: 4}
+- {op: READ, B: 3, C: 3, D: 5}
+- {op: LOAD, B: 6, C: 303}
+- {op: MAX, B: 5, C: 6, D: 4}
+
+# Элемент 4. Результат в M[304]
+- {op: READ, B: 4, C: 2, D: 4}
+- {op: READ, B: 4, C: 3, D: 5}
+- {op: LOAD, B: 6, C: 304}
+- {op: MAX, B: 5, C: 6, D: 4}
+
+# Элемент 5. Результат в M[305]
+- {op: READ, B: 5, C: 2, D: 4}
+- {op: READ, B: 5, C: 3, D: 5}
+- {op: LOAD, B: 6, C: 305}
+- {op: MAX, B: 5, C: 6, D: 4}
+
+# Элемент 6. Результат в M[306]
+- {op: READ, B: 6, C: 2, D: 4}
+- {op: READ, B: 6, C: 3, D: 5}
+- {op: LOAD, B: 6, C: 306}
+- {op: MAX, B: 5, C: 6, D: 4}
