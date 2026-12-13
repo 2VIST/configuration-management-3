@@ -1,0 +1,22 @@
+# Исходный массив M[10..12]
+- {op: LOAD, B: 0, C: 10}
+- {op: LOAD, B: 1, C: 17}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 11}
+- {op: LOAD, B: 1, C: 0}
+- {op: WRITE, B: 1, C: 0}
+- {op: LOAD, B: 0, C: 12}
+- {op: LOAD, B: 1, C: 42}
+- {op: WRITE, B: 1, C: 0}
+
+# Копирование в M[20..22] через базовый адрес R2 и смещения 0, 1, 2
+- {op: LOAD, B: 2, C: 10}
+- {op: READ, B: 0, C: 2, D: 3}
+- {op: LOAD, B: 4, C: 20}
+- {op: WRITE, B: 3, C: 4}
+- {op: READ, B: 1, C: 2, D: 3}
+- {op: LOAD, B: 4, C: 21}
+- {op: WRITE, B: 3, C: 4}
+- {op: READ, B: 2, C: 2, D: 3}
+- {op: LOAD, B: 4, C: 22}
+- {op: WRITE, B: 3, C: 4}
