@@ -1,0 +1,4 @@
+- {op: LOAD, B: 73, C: 914}
+- {op: READ, B: 265, C: 27, D: 95}
+- {op: WRITE, B: 12, C: 104}
+- {op: MAX, B: 10, C: 47, D: 46}
